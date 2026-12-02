@@ -1508,6 +1508,87 @@ See you then!
     ]
   }
   ,{
+    id: "demo-attended",
+    name: "Demo Attended, No Signup (New)",
+    short: "Demo Attended, No Signup (New)",
+    url: "",
+    triggers: [ {label:"Contact Changed", rule:"Demo Call Status is", value:"[Attended / Demo Completed]"} ],
+    triggerNote: "new sequence; use the demo call status value your team sets after a completed demo",
+    condition: null, interval: "", layout: "demo",
+    preSteps: [
+      {kind:"condition", text:"Before every email: if status contains Trial or Paid → END. Stop the workflow if the contact replies, so the demo agent can take over."}
+    ],
+    steps: [
+      {kind:"wait", text:"Wait 3 Days after the demo call"},
+      {kind:"email", id:"da-e1"},
+      {kind:"wait", text:"Wait 3 Days"},
+      {kind:"email", id:"da-e2"},
+      {kind:"wait", text:"Wait 2 Days"},
+      {kind:"email", id:"da-e3"},
+      {kind:"wait", text:"Wait 3 Days"},
+      {kind:"email", id:"da-e4"},
+      {kind:"wait", text:"Wait 5 Days"},
+      {kind:"email", id:"da-e5"},
+      {kind:"wait", text:"Wait 5 Days"},
+      {kind:"email", id:"da-e6"},
+      {kind:"end"}
+    ],
+    emails: [
+      { id:"da-e1", n:1, from:"{{user.name}}", timing:"Day 3 after the demo call",
+        subject:"Recap from our REsimpli demo",
+        preview:"Here's a quick recap of our demo and your next step.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>Thanks again for taking the time to go through REsimpli with me. Here's a quick recap of what every plan includes:</p>
+<ul ${MUL}><li><strong>Unlimited</strong> calling, SMS, email, and eSignatures</li><li><strong>All 11 AI agents</strong> built for real estate investing</li><li>Triple Line Dialer, Automations, and Custom Pipelines &amp; Stages</li><li>Skip tracing credits, List Builder, and unlimited list stacking</li><li>Free seller and buyer websites, KPI dashboard, and full accounting</li><li>Free, unlimited onboarding with a Dedicated Account Manager</li></ul>
+<p ${M}>When you're ready, you can <a href="${NO_URL}" ${MLNK}>start your free 14-day trial here</a>. Onboarding is free and unlimited, so we can set everything up with you instead of you figuring it out alone.</p>
+<p ${M}>Need anything else from me?</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"da-e2", n:2, from:"{{user.name}}", timing:"Day 6",
+        subject:"What did you think?",
+        preview:"Curious where you landed after our demo.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>What did you think of REsimpli after our demo?</p>
+<p ${M}>If you're still weighing it, just hit reply and let me know where you landed. Even a one-line answer helps.</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"da-e3", n:3, from:"{{user.name}}", timing:"Day 8",
+        subject:"What support looks like at REsimpli",
+        preview:"You won't be left to figure it out alone.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>A lot of investors I talk to have switched CRMs before, and the software was rarely the problem. Support disappearing after the sale was.</p>
+<p ${M}>Here's what support looks like with us:</p>
+<ul ${MUL}><li><strong>Live Chat:</strong> text a live agent from the Help Desk in your dashboard</li><li><strong>Live Zoom:</strong> jump on a 1-on-1 Zoom with a live agent instantly, with nothing to schedule</li><li><strong>Onboarding calls:</strong> free and unlimited, with your Dedicated Account Manager</li><li><strong>Help Center:</strong> <a href="https://help.resimpli.com/" ${MLNK}>tutorials and FAQs</a> on every feature</li></ul>
+<p ${M}>Here's what a couple of investors have said about it:</p>
+<p ${M}><em>"The support at REsimpli is unmatched. Sharad and the team listen and implement feedback fast. We went from 1–2 deals to 4–6."</em><br>— Alex Smades</p>
+<p ${M}><em>"REsimpli has streamlined my real estate business, making follow-ups effortless. It's user-friendly, customizable, and backed by great support."</em><br>— Brad Simmons</p>
+<p ${M}>What would setup and support need to look like for you to feel confident getting started this week?</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"da-e4", n:4, from:"{{user.name}}", timing:"Day 11",
+        subject:"A few investor stories you might relate to",
+        preview:"Plus one question about our demo.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>Wanted to share a few stories of what it's like running a business on REsimpli:</p>
+<ul ${MUL}><li><a href="https://resimpli.com/case-studies/steve-stimson/" ${MLNK}>Steve Stimson</a> went from 15 deals to 50 in one year</li><li><a href="https://resimpli.com/case-studies/billy-fernandes/" ${MLNK}>Billy Fernandes</a> closes 30+ deals a month after replacing four separate tools</li><li><a href="https://resimpli.com/deal-of-the-week/evan-rocha" ${MLNK}>Evan Rocha</a> turned a fire-damaged multifamily into a $210,000 assignment fee, starting with a 60-second response</li></ul>
+<p ${M}>You can find more on our <a href="https://resimpli.com/case-studies/" ${MLNK}>case studies page</a>.</p>
+<p ${M}>Is there anything we didn't cover on the demo that needs clarification?</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"da-e5", n:5, from:"{{user.name}}", timing:"Day 16",
+        subject:"What are you comparing?",
+        preview:"Does REsimpli still fit into the picture?",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>What are the top things you're comparing as you look at your options?</p>
+<p ${M}>Does REsimpli still fit into the picture? Either answer helps, so just reply and let me know.</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"da-e6", n:6, from:"{{user.name}}", timing:"Day 21 (final)",
+        subject:"Should I keep following up?",
+        preview:"No hard feelings either way.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>Should I keep following up?</p>
+<p ${M}>If the timing isn't right, no problem at all. Just reply "not now" and I'll stop reaching out.</p>
+<p ${M}>If you'd like to pick things back up, you can <a href="${NO_URL}" ${MLNK}>start your free 14-day trial</a> or grab a time with me here:<br><strong>[Calendar Link of Demo Agent]</strong></p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` }
+    ]
+  }
+  ,{
     id: "pricing",
     name: "Pricing Page New Lead Workflow",
     short: "Pricing Page New Lead",
@@ -3608,7 +3689,7 @@ function renderStats(e){
   const rows = Array.isArray(st) ? st : [st];
   return rows.map(statsRow).join("") + `<div class="stats-note">${rows[0].win || STATS_WINDOW}</div>`;
 }
-const ORDER = ["calc","calc-new","lm","demo-booked","demo-booked-new","demo-noshow","demo-noshow-new","cai","cai-new","pricing","pricing-new","trial-a","trial-new2","onboarding","cancelled","cancelled-new"];
+const ORDER = ["calc","calc-new","lm","demo-booked","demo-booked-new","demo-noshow","demo-noshow-new","demo-attended","cai","cai-new","pricing","pricing-new","trial-a","trial-new2","onboarding","cancelled","cancelled-new"];
 WORKFLOWS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 WORKFLOWS.forEach(w => w.emails.forEach(e => { e.wf = w; ALL.push(e); }));
 const textOf = html => { const d=document.createElement("div"); d.innerHTML=html.replace(/@@IMG:[^@]+@@/g," "); return d.textContent.replace(/\s+/g," ").trim(); };
@@ -3617,7 +3698,7 @@ ALL.forEach(e => { if(!e.text) e.text = textOf(e.body); });
 const state = { filter:"all", search:"", reverse:false, selected:null, view:"empty" };
 
 /* ---- nav ---- */
-const ICONS = { "calc":"🧮", "cai":"🤖", "lm":"🧲", "demo-booked":"📅", "demo-noshow":"⏰", "pricing":"💲", "trial-a":"🚀", "trial-new2":"🌟", "demo-booked-new":"🎬", "demo-noshow-new":"⏰", "pricing-new":"💲", "calc-new":"🧮", "cai-new":"🤖", "cancelled-new":"❌", "onboarding":"🧭", "cancelled":"❌" };
+const ICONS = { "calc":"🧮", "cai":"🤖", "lm":"🧲", "demo-booked":"📅", "demo-noshow":"⏰", "pricing":"💲", "trial-a":"🚀", "trial-new2":"🌟", "demo-booked-new":"🎬", "demo-noshow-new":"⏰", "demo-attended":"🤝", "pricing-new":"💲", "calc-new":"🧮", "cai-new":"🤖", "cancelled-new":"❌", "onboarding":"🧭", "cancelled":"❌" };
 function buildNav(){
   $("#navWorkflows").innerHTML = WORKFLOWS.map(w =>
     `<li data-filter="${w.id}" class="${RECENT[w.id] ? "has-tag" : ""}" title="${esc(w.name)}"><span class="ico">${ICONS[w.id]||"•"}</span><span class="lbl">${esc(w.short)}${RECENT[w.id] ? `<span class="new-tag">Recently published</span>` : ``}</span><span class="count">${w.emails.length}</span></li>`).join("");
