@@ -1521,36 +1521,22 @@ See you then!
     steps: [
       {kind:"wait", text:"Wait 3 Days after the demo call"},
       {kind:"email", id:"da-e1"},
-      {kind:"wait", text:"Wait 3 Days"},
-      {kind:"email", id:"da-e2"},
-      {kind:"wait", text:"Wait 2 Days"},
-      {kind:"email", id:"da-e3"},
-      {kind:"wait", text:"Wait 3 Days"},
-      {kind:"email", id:"da-e4"},
-      {kind:"wait", text:"Wait 5 Days"},
-      {kind:"email", id:"da-e5"},
-      {kind:"wait", text:"Wait 5 Days"},
-      {kind:"email", id:"da-e6"},
+      {kind:"wait", text:"Wait 2 Days"}, {kind:"email", id:"da-e2"},
+      {kind:"wait", text:"Wait 3 Days"}, {kind:"email", id:"da-e3"},
+      {kind:"wait", text:"Wait 5 Days"}, {kind:"email", id:"da-e4"},
+      {kind:"wait", text:"Wait 5 Days"}, {kind:"email", id:"da-e5"},
       {kind:"end"}
     ],
     emails: [
       { id:"da-e1", n:1, from:"{{user.name}}", timing:"Day 3 after the demo call",
-        subject:"Recap from our REsimpli demo",
-        preview:"Here's a quick recap of our demo and your next step.",
-        body:`<p ${M}>Hi {{contact.first_name}},</p>
-<p ${M}>Thanks again for taking the time to go through REsimpli with me. Here's a quick recap of what every plan includes:</p>
-<ul ${MUL}><li><strong>Unlimited</strong> calling, SMS, email, and eSignatures</li><li><strong>All 11 AI agents</strong> built for real estate investing</li><li>Triple Line Dialer, Automations, and Custom Pipelines &amp; Stages</li><li>Skip tracing credits, List Builder, and unlimited list stacking</li><li>Free seller and buyer websites, KPI dashboard, and full accounting</li><li>Free, unlimited onboarding with a Dedicated Account Manager</li></ul>
-<p ${M}>When you're ready, you can <a href="${NO_URL}" ${MLNK}>start your free 14-day trial here</a>. Onboarding is free and unlimited, so we can set everything up with you instead of you figuring it out alone.</p>
-<p ${M}>Need anything else from me?</p>
-<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
-      { id:"da-e2", n:2, from:"{{user.name}}", timing:"Day 6",
         subject:"What did you think?",
         preview:"Curious where you landed after our demo.",
         body:`<p ${M}>Hi {{contact.first_name}},</p>
-<p ${M}>What did you think of REsimpli after our demo?</p>
+<p ${M}>Thanks again for taking the time to go through REsimpli with me. What did you think?</p>
 <p ${M}>If you're still weighing it, just hit reply and let me know where you landed. Even a one-line answer helps.</p>
+<p ${M}>When you're ready, you can <a href="${NO_URL}" ${MLNK}>start your free 14-day trial here</a>, and we'll set everything up with you on a free onboarding call.</p>
 <p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
-      { id:"da-e3", n:3, from:"{{user.name}}", timing:"Day 8",
+      { id:"da-e2", n:2, from:"{{user.name}}", timing:"Day 5",
         subject:"What support looks like at REsimpli",
         preview:"You won't be left to figure it out alone.",
         body:`<p ${M}>Hi {{contact.first_name}},</p>
@@ -1562,7 +1548,7 @@ See you then!
 <p ${M}><em>"REsimpli has streamlined my real estate business, making follow-ups effortless. It's user-friendly, customizable, and backed by great support."</em><br>— Brad Simmons</p>
 <p ${M}>What would setup and support need to look like for you to feel confident getting started this week?</p>
 <p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
-      { id:"da-e4", n:4, from:"{{user.name}}", timing:"Day 11",
+      { id:"da-e3", n:3, from:"{{user.name}}", timing:"Day 8",
         subject:"A few investor stories you might relate to",
         preview:"Plus one question about our demo.",
         body:`<p ${M}>Hi {{contact.first_name}},</p>
@@ -1571,20 +1557,94 @@ See you then!
 <p ${M}>You can find more on our <a href="https://resimpli.com/case-studies/" ${MLNK}>case studies page</a>.</p>
 <p ${M}>Is there anything we didn't cover on the demo that needs clarification?</p>
 <p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
-      { id:"da-e5", n:5, from:"{{user.name}}", timing:"Day 16",
+      { id:"da-e4", n:4, from:"{{user.name}}", timing:"Day 13",
         subject:"What are you comparing?",
         preview:"Does REsimpli still fit into the picture?",
         body:`<p ${M}>Hi {{contact.first_name}},</p>
 <p ${M}>What are the top things you're comparing as you look at your options?</p>
 <p ${M}>Does REsimpli still fit into the picture? Either answer helps, so just reply and let me know.</p>
 <p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
-      { id:"da-e6", n:6, from:"{{user.name}}", timing:"Day 21 (final)",
+      { id:"da-e5", n:5, from:"{{user.name}}", timing:"Day 18 (final)",
         subject:"Should I keep following up?",
         preview:"No hard feelings either way.",
         body:`<p ${M}>Hi {{contact.first_name}},</p>
 <p ${M}>Should I keep following up?</p>
 <p ${M}>If the timing isn't right, no problem at all. Just reply "not now" and I'll stop reaching out.</p>
 <p ${M}>If you'd like to pick things back up, you can <a href="${NO_URL}" ${MLNK}>start your free 14-day trial</a> or grab a time with me here:<br><strong>[Calendar Link of Demo Agent]</strong></p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` }
+    ]
+  }
+  ,{
+    id: "carrot-migration",
+    name: "Carrot Website Migration, December (Cold) (New)",
+    short: "Carrot Migration Cold (New)",
+    url: "",
+    triggers: [ {label:"Contact Tag", rule:"Tag Added includes", value:"[carrot website list]"} ],
+    triggerNote: "all 6 emails go out on the same thread with the same subject; cold list of investors whose websites run on Carrot; offer runs through December 31",
+    condition: null, interval: "", layout: "demo",
+    preSteps: [
+      {kind:"condition", text:"Before every email: if status contains Trial or Paid → END. Stop the workflow if the contact replies or unsubscribes."}
+    ],
+    steps: [
+      {kind:"email", id:"cw-e1"},
+      {kind:"wait", text:"Wait 3 Days"}, {kind:"email", id:"cw-e2"},
+      {kind:"wait", text:"Wait 2 Days"}, {kind:"email", id:"cw-e3"},
+      {kind:"wait", text:"Wait 3 Days"}, {kind:"email", id:"cw-e4"},
+      {kind:"wait", text:"Wait 5 Days"}, {kind:"email", id:"cw-e5"},
+      {kind:"wait", text:"Wait until December 29"}, {kind:"email", id:"cw-e6"},
+      {kind:"end"}
+    ],
+    emails: [
+      { id:"cw-e1", n:1, from:"{{user.name}}", timing:"Day 0",
+        subject:"[FREE MIGRATION] Host {{contact.website}} with REsimpli",
+        preview:"We move your site over for you, at no cost.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>I came across your investor website and wanted to reach out about something we're running for December.</p>
+<p ${M}>We're offering <strong>free website migration</strong> to REsimpli. If your investor website is with another provider, our team will move it over for you, and your website is included with every REsimpli plan at no extra cost.</p>
+<p ${M}>Switching to REsimpli means:</p>
+<ul ${MUL}><li><strong>Free website migration</strong>, done for you</li><li>No leads falling through the cracks</li><li>Every new lead called right away by our <strong>Speed to Lead AI Specialist</strong></li><li>Every inbound message handled by our <strong>AI Conversation Specialist</strong></li><li>Appointments with hot leads booked on your calendar automatically</li><li>Every tool you need in one place, fully synced</li><li>One subscription</li></ul>
+<p ${M}>If you sign up in December, you also get <strong>75% off your first month</strong>.</p>
+<p ${M}>Would it be worth a quick look? You can <a href="${NO_URL}" ${MLNK}>request your free migration here</a>, or just reply and I'll send over the details.</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>
+<p ${M}>P.S. Not the right time? Just reply "no thanks" and I won't email you again.</p>` },
+      { id:"cw-e2", n:2, from:"{{user.name}}", timing:"Day 3",
+        subject:"[FREE MIGRATION] Host {{contact.website}} with REsimpli",
+        preview:"Would a free migration be useful for your site?",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>Did you get a chance to see my note below?</p>
+<p ${M}>Would a free migration be useful for {{contact.website}}? Just hit reply and let me know. Even a one-line answer helps.</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"cw-e3", n:3, from:"{{user.name}}", timing:"Day 5",
+        subject:"[FREE MIGRATION] Host {{contact.website}} with REsimpli",
+        preview:"We do the work, and you're never left on your own.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>A lot of investors stay on a website platform they've outgrown because moving feels like a project. That's why our team handles the migration for you.</p>
+<p ${M}>Once you're on REsimpli, here's the help you get:</p>
+<ul ${MUL}><li><strong>Live Chat:</strong> text a live agent from the Help Desk in your dashboard</li><li><strong>Live Zoom:</strong> jump on a 1-on-1 Zoom with a live agent instantly, with nothing to schedule</li><li><strong>Onboarding calls:</strong> free and unlimited, with your Dedicated Account Manager</li></ul>
+<p ${M}>What would switching need to look like for you to feel confident doing it this month?</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"cw-e4", n:4, from:"{{user.name}}", timing:"Day 8",
+        subject:"[FREE MIGRATION] Host {{contact.website}} with REsimpli",
+        preview:"A few investor stories, plus one question.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>Wanted to share a few stories of what it's like running a business on REsimpli:</p>
+<ul ${MUL}><li><a href="https://resimpli.com/case-studies/steve-stimson/" ${MLNK}>Steve Stimson</a> went from 15 deals to 50 in one year</li><li><a href="https://resimpli.com/case-studies/billy-fernandes/" ${MLNK}>Billy Fernandes</a> closes 30+ deals a month after replacing four separate tools</li><li><a href="https://resimpli.com/deal-of-the-week/evan-rocha" ${MLNK}>Evan Rocha</a> turned a fire-damaged multifamily into a $210,000 assignment fee, starting with a 60-second response</li></ul>
+<p ${M}>Is there anything about the migration or REsimpli I can clarify for you?</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"cw-e5", n:5, from:"{{user.name}}", timing:"Day 13",
+        subject:"[FREE MIGRATION] Host {{contact.website}} with REsimpli",
+        preview:"Does REsimpli fit into the picture?",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>What matters most to you in your website and lead follow-up setup right now?</p>
+<p ${M}>Does REsimpli fit into the picture? Either answer helps, so just reply and let me know.</p>
+<p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` },
+      { id:"cw-e6", n:6, from:"{{user.name}}", timing:"Dec 29 (final)",
+        subject:"[FREE MIGRATION] Host {{contact.website}} with REsimpli",
+        preview:"The free migration ends December 31.",
+        body:`<p ${M}>Hi {{contact.first_name}},</p>
+<p ${M}>Should I keep following up?</p>
+<p ${M}>Our free migration and 75% off your first month end on <strong>December 31</strong>. If you'd like us to move your site over before then, you can <a href="${NO_URL}" ${MLNK}>request your free migration here</a>.</p>
+<p ${M}>If the timing isn't right, no problem at all. Just reply "not now" and I'll stop reaching out.</p>
 <p ${M}>Thanks,<br>{{user.name}}<br>REsimpli</p>` }
     ]
   }
@@ -3689,7 +3749,7 @@ function renderStats(e){
   const rows = Array.isArray(st) ? st : [st];
   return rows.map(statsRow).join("") + `<div class="stats-note">${rows[0].win || STATS_WINDOW}</div>`;
 }
-const ORDER = ["calc","calc-new","lm","demo-booked","demo-booked-new","demo-noshow","demo-noshow-new","demo-attended","cai","cai-new","pricing","pricing-new","trial-a","trial-new2","onboarding","cancelled","cancelled-new"];
+const ORDER = ["calc","calc-new","lm","demo-booked","demo-booked-new","demo-noshow","demo-noshow-new","demo-attended","carrot-migration","cai","cai-new","pricing","pricing-new","trial-a","trial-new2","onboarding","cancelled","cancelled-new"];
 WORKFLOWS.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 WORKFLOWS.forEach(w => w.emails.forEach(e => { e.wf = w; ALL.push(e); }));
 const textOf = html => { const d=document.createElement("div"); d.innerHTML=html.replace(/@@IMG:[^@]+@@/g," "); return d.textContent.replace(/\s+/g," ").trim(); };
@@ -3698,7 +3758,7 @@ ALL.forEach(e => { if(!e.text) e.text = textOf(e.body); });
 const state = { filter:"all", search:"", reverse:false, selected:null, view:"empty" };
 
 /* ---- nav ---- */
-const ICONS = { "calc":"🧮", "cai":"🤖", "lm":"🧲", "demo-booked":"📅", "demo-noshow":"⏰", "pricing":"💲", "trial-a":"🚀", "trial-new2":"🌟", "demo-booked-new":"🎬", "demo-noshow-new":"⏰", "demo-attended":"🤝", "pricing-new":"💲", "calc-new":"🧮", "cai-new":"🤖", "cancelled-new":"❌", "onboarding":"🧭", "cancelled":"❌" };
+const ICONS = { "calc":"🧮", "cai":"🤖", "lm":"🧲", "demo-booked":"📅", "demo-noshow":"⏰", "pricing":"💲", "trial-a":"🚀", "trial-new2":"🌟", "demo-booked-new":"🎬", "demo-noshow-new":"⏰", "demo-attended":"🤝", "carrot-migration":"🥕", "pricing-new":"💲", "calc-new":"🧮", "cai-new":"🤖", "cancelled-new":"❌", "onboarding":"🧭", "cancelled":"❌" };
 function buildNav(){
   $("#navWorkflows").innerHTML = WORKFLOWS.map(w =>
     `<li data-filter="${w.id}" class="${RECENT[w.id] ? "has-tag" : ""}" title="${esc(w.name)}"><span class="ico">${ICONS[w.id]||"•"}</span><span class="lbl">${esc(w.short)}${RECENT[w.id] ? `<span class="new-tag">Recently published</span>` : ``}</span><span class="count">${w.emails.length}</span></li>`).join("");
